@@ -2,8 +2,10 @@
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { films } from '@/assets/arena-lapraille.js'
+import { useSelectionStore } from '@/stores/selection'
 
 const route = useRoute()
+const selection = useSelectionStore()
 
 // L'id de l'URL est un texte, celui du film est un nombre
 const film = computed(() => films.find((film) => film.id === Number(route.params.id)))
@@ -38,6 +40,19 @@ const film = computed(() => films.find((film) => film.id === Number(route.params
             <span class="seance__salle">Salle {{ seance.salle }}</span>
           </li>
         </ul>
+        <div>
+          <button
+            v-if="selection.estSelectionne(film.id)"
+            type="button"
+            class="btn btn-outline"
+            @click="selection.retirer(film.id)"
+          >
+            Retirer de ma sélection
+          </button>
+          <button v-else type="button" class="btn btn-primary" @click="selection.ajouter(film)">
+            Ajouter à ma sélection
+          </button>
+        </div>
       </div>
     </div>
     <div v-else class="empty-state">
