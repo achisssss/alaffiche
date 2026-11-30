@@ -1,4 +1,6 @@
 <script setup>
+import { RouterLink } from 'vue-router'
+
 defineProps({
   film: {
     type: Object,
@@ -8,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <article class="film-card">
+  <RouterLink :to="`/film/${film.id}`" class="film-card">
     <img class="film-card__poster" :src="film.imageURL" :alt="`Affiche du film ${film.titre}`" />
     <div class="film-card__body">
       <h2 class="film-card__title">{{ film.titre }}</h2>
@@ -18,5 +20,5 @@ defineProps({
         <li v-for="genre in film.genre" :key="genre" class="tag">{{ genre }}</li>
       </ul>
     </div>
-  </article>
+  </RouterLink>
 </template>
