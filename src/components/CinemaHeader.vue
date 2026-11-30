@@ -1,0 +1,16 @@
+<script setup>
+import { computed, ref } from 'vue'
+
+const nomSalle = ref('Cinéma')
+const prenom = ref('Achraf')
+
+const nomComplet = computed(() => `${nomSalle.value} ${prenom.value}`)
+</script>
+
+<template>
+  <header class="cinema-header">
+    <div class="container cinema-header__inner">
+      <p class="cinema-header__title">{{ nomComplet }}</p>
+    </div>
+  </header>
+</template>
